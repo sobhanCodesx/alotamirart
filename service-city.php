@@ -59,6 +59,13 @@ if (!$city) {
 }
 
 // ============================================================
+require_once BASE_PATH . '/app/Support/mazandaran-stove-contact.php';
+if ($serviceSlug === 'oven' && aloStoveArea((string)$city['slug'])) {
+    $aloThreeCityContact = ALO_MAZANDARAN_STOVE_PHONE;
+    $aloThreeCitySchemaContact = '+98' . substr($aloThreeCityContact, 1);
+    $dataFooter['phon'] = $aloThreeCityContact;
+}
+
 // ===== متن‌های اختصاصی برای هر سرویس =====
 // ============================================================
 $serviceContent = [

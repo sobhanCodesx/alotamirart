@@ -1,11 +1,14 @@
 <?php
 $found = isset($err) && $err === true && !empty($post);
 require_once BASE_PATH . '/app/Support/ramsar-tonekabon-contact.php';
-if ($found && aloRamsarTonekabonPost($post)) {
-    $post['contact_number'] = ALO_WEST_MAZANDARAN_PHONE;
-    $dataFooter['phon'] = ALO_WEST_MAZANDARAN_PHONE;
+require_once BASE_PATH . '/app/Support/mazandaran-stove-contact.php';
+$stoveAreaPost = $found && aloMazandaranStovePost($post);
+if ($stoveAreaPost || ($found && aloRamsarTonekabonPost($post))) {
+    $regionalPhone = $stoveAreaPost ? ALO_MAZANDARAN_STOVE_PHONE : ALO_WEST_MAZANDARAN_PHONE;
+    $post['contact_number'] = $regionalPhone;
+    $dataFooter['phon'] = $regionalPhone;
     foreach (['content', 'description', 'des'] as $field) {
-        if (isset($post[$field])) $post[$field] = aloRegionalContactText((string)$post[$field]);
+        if (isset($post[$field])) $post[$field] = aloRegionalContactText((string)$post[$field], $regionalPhone);
     }
 }
 $title = $found && isset($post['title']) ? clean_display_text($post['title']) : 'مقاله یافت نشد';

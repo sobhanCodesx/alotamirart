@@ -16,11 +16,11 @@ function aloRamsarTonekabonPost(array $post): bool
         || preg_match('/(?:^|[-_])(?:ramsar|tonkabon|tonekabon)(?:$|[-_])/i', (string)($post['slug'] ?? '')) === 1;
 }
 
-function aloRegionalContactText(string $html): string
+function aloRegionalContactText(string $html, string $phone = ALO_WEST_MAZANDARAN_PHONE): string
 {
     $mobile = '(?:[0۰٠]|(?:\+|00)?[9۹٩][8۸٨])[9۹٩][0-9۰-۹٠-٩]{9}';
     // Process contact attributes inside tags, then visible text outside tags.
-    $html = preg_replace('~(tel:)' . $mobile . '(?![\p{N}])~iu', '${1}' . ALO_WEST_MAZANDARAN_PHONE, $html);
-    $html = preg_replace('~((?:wa\.me/|api\.whatsapp\.com/send\?phone=))' . $mobile . '(?![\p{N}])~iu', '${1}989960274770', $html);
-    return preg_replace('~<[^>]+>(*SKIP)(*F)|(?<![\p{N}])' . $mobile . '(?![\p{N}])~u', ALO_WEST_MAZANDARAN_PHONE, $html);
+    $html = preg_replace('~(tel:)' . $mobile . '(?![\p{N}])~iu', '${1}' . $phone, $html);
+    $html = preg_replace('~((?:wa\.me/|api\.whatsapp\.com/send\?phone=))' . $mobile . '(?![\p{N}])~iu', '${1}98' . substr($phone, 1), $html);
+    return preg_replace('~<[^>]+>(*SKIP)(*F)|(?<![\p{N}])' . $mobile . '(?![\p{N}])~u', $phone, $html);
 }
