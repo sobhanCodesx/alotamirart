@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://alotamiratchi.ir/post/sitemap
 Sitemap: https://alotamiratchi.ir/brand/sitemap
+Sitemap: https://alotamiratchi.ir/local-services/sitemap

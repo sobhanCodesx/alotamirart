@@ -8,6 +8,8 @@
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/mazandaran-service-guides.php';
+
 function aloCityServiceChoices(string $citySlug, string $serviceSlug, string $purpose, int $total, int $take): array
 {
     $indices = range(0, $total - 1);
@@ -243,6 +245,11 @@ function aloCityServiceEditorial(array $city, string $serviceSlug): ?array
     $second = $issues[$chosen[1]][0];
     $intro = $steps[$lead];
     $html = '<section class="alo-city-editorial">';
+    $localGuide = ALO_LOCAL_GUIDES[$citySlug][$serviceSlug] ?? null;
+    if ($localGuide) {
+        [$localTopic, $localAdvice] = $localGuide;
+        $html .= '<h2>' . $localTopic . '</h2><p>' . $localAdvice . '</p>';
+    } else {
     $html .= '<h2>راهنمای بررسی ' . $device . ' در ' . $cityEsc . ': از کجا شروع کنیم؟</h2>';
     $html .= '<p>اگر در ' . $cityEsc . ' برای بررسی مشکل ' . $device .
         ' به اطلاعات فنی نیاز دارید، بهتر است ابتدا نشانه را دقیق شناسایی کنید. برای مثال، «' .
@@ -250,6 +257,8 @@ function aloCityServiceEditorial(array $city, string $serviceSlug): ?array
         htmlspecialchars($second, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') .
         '» الزاماً علت یکسانی ندارد. ' . $intro .
         ' در ادامه علائم، اقدامات کم‌خطر و اطلاعات لازم پیش از درخواست تعمیر را مرور می‌کنیم.</p>';
+
+    }
 
     $html .= '<h2>نشانه‌های مهم و علت‌های احتمالی خرابی ' . $short . ' در ' . $cityEsc . '</h2>';
     foreach ($chosen as $idx) {
@@ -289,6 +298,15 @@ function aloCityServiceEditorial(array $city, string $serviceSlug): ?array
     }
     $html .= implode(' و ', $related) . ' را ببینید. همچنین <a href="/services-in-' . $safeSlug .
         '">فهرست خدمات شهر ' . $cityEsc . '</a> برای انتخاب دستگاه در دسترس است.</p>';
+    if ($localGuide) {
+        $html .= '</section>';
+        return [
+            'html' => $html,
+            'title' => 'تعمیر ' . $short . ' در ' . $cityName . ' | ' . $localTopic,
+            'meta_description' => 'تعمیر ' . $short . ' در ' . $cityName . '؛ ' . $localTopic .
+                '، نشانه‌های قابل بررسی، عوامل هزینه و راه تماس برای هماهنگی بازدید.',
+        ];
+    }
     $html .= '<h2>جمع‌بندی</h2><p>برای بررسی ' . $device . ' در ' . $cityEsc .
         '، مهم‌ترین قدم تفکیک نشانه‌ها، پرهیز از تعمیر آزمایشی و آماده کردن اطلاعات مدل است. ' .
         'اگر مشکل به مدار برق، مبرد یا گاز مربوط می‌شود، بررسی و تعمیر را به متخصص بسپارید.</p></section>';

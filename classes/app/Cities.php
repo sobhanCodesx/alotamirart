@@ -41,6 +41,12 @@ class Cities
             require BASE_PATH . '/404.php';
             return;
         }
+        require_once BASE_PATH . '/app/Support/mazandaran-service-guides.php';
+        if (isset(ALO_LOCAL_GUIDES[$city['slug']])) {
+            $query = $_SERVER['QUERY_STRING'] ?? '';
+            header('Location: /services-in-' . rawurlencode($city['slug']) . ($query === '' ? '' : '?' . $query), true, 301);
+            return;
+        }
         require BASE_PATH . '/them/app/cities/show.php';
     }
 

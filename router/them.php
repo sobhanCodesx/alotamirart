@@ -9,6 +9,7 @@ uri('/home', 'Hom', 'index');
 
 // سئو؛ قبل از routeهای داینامیک هم‌ساختار
 uri('post/sitemap', 'SiteMap', 'post');
+uri('local-services/sitemap', 'SiteMap', 'localServices');
 uri('brand/sitemap', 'SiteMap', 'brand');
 
 // مقالات
