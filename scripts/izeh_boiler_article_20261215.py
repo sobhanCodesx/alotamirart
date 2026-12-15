@@ -85,7 +85,18 @@ if p['site']=='alo':
         raise RuntimeError('Existing exact slug; refusing to overwrite or duplicate')
     recent=tool('list_articles',{'limit':50})['articles']
     if any(similar(x['title']) for x in recent): raise RuntimeError('Potential matching Izeh boiler article; refusing duplicate')
-    category=choose_category(tool('list_article_categories',{})['categories'],'title')
+    categories=tool('list_article_categories',{})['categories']
+    print('ARTICLE_CATEGORIES',[(c['id'],c['title']) for c in categories],flush=True)
+    if any('پکیج' in norm(c['title']) for c in categories):
+        category=choose_category(categories,'title')
+    else:
+        general=[c for c in categories if norm(c['title']).strip() in ('تعمیرات لوازم خانگی','تعمیر لوازم خانگی','خدمات تعمیرات لوازم خانگی','خدمات تعمیرات','مقالات عمومی','عمومی','مقالات','آموزش تعمیرات','خدمات')]
+        if general:
+            category=int(general[0]['id']);print('GENERAL_CATEGORY',category,general[0]['title'],flush=True)
+        else:
+            new=tool('create_content',{'type':'category','fields':{'title':'تعمیرات پکیج'},'confirm_public':True})['record']
+            if new.get('title')!='تعمیرات پکیج':raise RuntimeError('Category not verified')
+            category=int(new['id']);print('BOILER_CATEGORY_CREATED',category,flush=True)
     fields={'title':p['title'],'slug':slug,'content':html,'description':p['summary'],'keyword':keyword,'tags':'تعمیر پکیج ایذه,سرویس پکیج دیواری,تعمیرکار پکیج ایذه','contact_number':phone,'post_id':category}
     item=create_content_with_optional_field_fallback('article',fields,{'image_base64':cover()})['record']
     aid=int(item['id']);print('DRAFT_CREATED',aid,flush=True)
